@@ -381,3 +381,22 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+.brand-unit {
+    font-style: normal;
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--brand);
+    margin-top: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.brand-logo {
+    height: 34px;
+    width: auto;
+    border-radius: 6px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
