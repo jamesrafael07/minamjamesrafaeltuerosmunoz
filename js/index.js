@@ -300,3 +300,24 @@ if (btnPubRefresh) {
     setTimeout(() => btnPubRefresh.classList.remove('is-loading'), 500);
   });
 }
+
+// ==========================================
+// TEMA CLARO / OSCURO (index)
+// ==========================================
+const btnTheme = document.getElementById('btnTheme');
+
+function setThemeIndex(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem('core:theme', t); } catch (_) {}
+  if (btnTheme) {
+    btnTheme.innerHTML = `<i class="fas ${t === 'dark' ? 'fa-sun' : 'fa-moon'}"></i>`;
+    btnTheme.title = `Cambiar a tema ${t === 'dark' ? 'claro' : 'oscuro'}`;
+  }
+}
+
+if (btnTheme) {
+  btnTheme.addEventListener('click', () => {
+    const actual = document.documentElement.getAttribute('data-theme');
+    setThemeIndex(actual === 'dark' ? 'light' : 'dark');
+  });
+}
